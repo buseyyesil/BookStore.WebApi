@@ -1,0 +1,73 @@
+﻿@model List<ResultProductDto>
+@using BookStore.WebUI.Dtos.ProductDtos
+
+<section id="featured-books" class="py-5 my-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+
+                <div class="section-header align-center">
+                    <div class="title">
+                        <span>Kaliteli Ürünler</span>
+                    </div>
+                    <h2 class="section-title">Öne Çıkan Kitaplar</h2>
+                </div>
+
+                <div class="product-list" data-aos="fade-up">
+                    <div class="row">
+
+                        @if (Model != null && Model.Any())
+                        {
+                            @foreach (var item in Model)
+                            {
+                                <div class="col-md-3">
+                                    <div class="product-item">
+                                        <figure class="product-style">
+                                            <img src="@item.ImageUrl"
+                                                 alt="Books"
+                                                 class="product-item"
+                                                 style="height: 300px; width: 100%; object-fit: contain; background: #f9f9f9; padding: 10px;">
+                                            <button type="button" class="add-to-cart"
+                                                    data-product-tile="add-to-cart"
+                                                    data-product-name="@item.ProductName"
+                                                    data-product-price="@item.ProductPrice"
+                                                    data-product-stock="@item.ProductStock"
+                                                    data-product-description="@item.Description"
+                                                    data-product-image="@item.ImageUrl"
+                                                    data-product-author="@item.AuthorName">
+                                                Sepete Ekle
+                                            </button>
+                                        </figure>
+                                        <figcaption>
+                                            <h3>@item.ProductName</h3>
+                                            <span>Stok: @item.ProductStock</span>
+                                            <div class="item-price">@item.ProductPrice ₺</div>
+                                        </figcaption>
+                                    </div>
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <div class="col-md-12">
+                                <p>Henüz kitap eklenmemiş.</p>
+                            </div>
+                        }
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+                <div class="btn-wrap align-right">
+                    <a href="#" class="btn-accent-arrow">
+                        Tüm Ürünleri Gör <i class="icon icon-ns-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

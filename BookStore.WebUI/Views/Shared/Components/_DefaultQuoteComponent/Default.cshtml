@@ -1,0 +1,23 @@
+﻿@model GetByIdQuoteDto
+@using BookStore.WebUI.Dtos.QuoteDtos
+
+<section id="quotation" class="align-center pb-5 mb-5">
+    <div class="inner-content">
+        <h2 class="section-title divider">Günün Sözü</h2>
+
+        @if (Model != null)
+        {
+            <blockquote data-aos="fade-up">
+                <q>"@Model.QuoteText"</q>
+                <div class="author-name">@Model.AuthorName</div>
+            </blockquote>
+        }
+        else
+        {
+            <blockquote data-aos="fade-up">
+                <q>"Kitaplar, düşüncelerin ve hayallerin kapılarını açar."</q>
+                <div class="author-name">Anonim</div>
+            </blockquote>
+        }
+    </div>
+</section>

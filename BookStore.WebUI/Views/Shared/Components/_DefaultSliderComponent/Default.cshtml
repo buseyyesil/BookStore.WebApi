@@ -1,0 +1,64 @@
+﻿@model List<ResultProductDto>
+@using BookStore.WebUI.Dtos.ProductDtos
+
+<section id="billboard">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+
+                <button class="prev slick-arrow">
+                    <i class="icon icon-arrow-left"></i>
+                </button>
+
+                <div class="main-slider pattern-overlay">
+                    @if (Model != null && Model.Any())
+                    {
+                        @foreach (var item in Model.Take(3))
+                        {
+                            <div class="slider-item">
+                                <div class="banner-content">
+                                    <h2 class="banner-title">@item.ProductName</h2>
+                                    <p>@(item.Description?.Length > 150 ? item.Description.Substring(0, 150) + "..." : item.Description)</p>
+                                    <div class="item-price" style="font-size: 24px; color: #000000; margin: 15px 0;">
+                                        <strong>@item.ProductPrice ₺</strong>
+                                    </div>
+                                    <div class="btn-wrap">
+                                        <button class="btn btn-outline-accent btn-accent-arrow add-to-cart"
+                                                data-product-name="@item.ProductName"
+                                                data-product-price="@item.ProductPrice"
+                                                data-product-stock="@item.ProductStock"
+                                                data-product-description="@item.Description"
+                                                data-product-image="@item.ImageUrl"
+                                                data-product-author="@item.AuthorName">
+                                            Sepete Ekle <i class="icon icon-ns-arrow-right"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <img src="@item.ImageUrl"
+                                     alt="@item.ProductName"
+                                     class="banner-image"
+                                     style="max-height: 500px; object-fit: contain; background: #f5f5f5;"
+                                     onerror="this.src='/booksaw/images/main-banner1.jpg'">
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="slider-item">
+                            <div class="banner-content">
+                                <h2 class="banner-title">Kitap Bulunamadı</h2>
+                                <p>Henüz kitap eklenmemiş.</p>
+                            </div>
+                            <img src="~/booksaw-1.0.0/images/main-banner1.jpg" alt="banner" class="banner-image">
+                        </div>
+                    }
+                </div>
+
+                <button class="next slick-arrow">
+                    <i class="icon icon-arrow-right"></i>
+                </button>
+
+            </div>
+        </div>
+    </div>
+</section>

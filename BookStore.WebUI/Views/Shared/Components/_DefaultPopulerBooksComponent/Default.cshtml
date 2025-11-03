@@ -1,0 +1,112 @@
+﻿@model (List<ResultCategoryDto> categories, List<ResultProductDto> products)
+@using BookStore.WebUI.Dtos.CategoryDtos
+@using BookStore.WebUI.Dtos.ProductDtos
+
+<section id="popular-books" class="bookshelf py-5 my-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+
+                <div class="section-header align-center">
+                    <div class="title">
+                        <span>Kaliteli Ürünler</span>
+                    </div>
+                    <h2 class="section-title">Popüler Kitaplar</h2>
+                </div>
+
+                @if (Model.categories != null && Model.categories.Any())
+                {
+                    <ul class="tabs">
+                        <li data-tab-target="#all-genre" class="active tab">Tüm Kategoriler</li>
+                        @foreach (var category in Model.categories)
+                        {
+                            <li data-tab-target="#category-@category.CategoryId" class="tab">@category.CategoryName</li>
+                        }
+                    </ul>
+
+                    <div class="tab-content">
+                       
+                        <div id="all-genre" data-tab-content class="active">
+                            <div class="row">
+                                @foreach (var product in Model.products.Take(8))
+                                {
+                                    <div class="col-md-3">
+                                        <div class="product-item">
+                                            <figure class="product-style">
+                                                <img src="@product.ImageUrl" alt="@product.ProductName" class="product-item" style="height: 300px; object-fit: contain;">
+                                                <button type="button" class="add-to-cart"
+                                                        data-product-name="@product.ProductName"
+                                                        data-product-price="@product.ProductPrice"
+                                                        data-product-stock="@product.ProductStock"
+                                                        data-product-description="@product.Description"
+                                                        data-product-image="@product.ImageUrl"
+                                                        data-product-author="@product.AuthorName">
+                                                    Sepete Ekle
+                                                </button>
+                                            </figure>
+                                            <figcaption>
+                                                <h3>@product.ProductName</h3>
+                                                <span>@product.AuthorName</span>
+                                                <div class="item-price">@product.ProductPrice ₺</div>
+                                            </figcaption>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+
+                        @foreach (var category in Model.categories)
+                        {
+                            <div id="category-@category.CategoryId" data-tab-content>
+                                <div class="row">
+                                    @{
+                                        var categoryProducts = Model.products.Where(p => p.CategoryId == category.CategoryId).ToList();
+                                    }
+
+                                    @if (categoryProducts.Any())
+                                    {
+                                        @foreach (var product in categoryProducts.Take(8))
+                                        {
+                                            <div class="col-md-3">
+                                                <div class="product-item">
+                                                    <figure class="product-style">
+                                                        <img src="@product.ImageUrl" alt="@product.ProductName" class="product-item" style="height: 300px; object-fit: contain;">
+                                                        <button type="button" class="add-to-cart"
+                                                                data-product-name="@product.ProductName"
+                                                                data-product-price="@product.ProductPrice"
+                                                                data-product-stock="@product.ProductStock"
+                                                                data-product-description="@product.Description"
+                                                                data-product-image="@product.ImageUrl"
+                                                                data-product-author="@product.AuthorName">
+                                                            Sepete Ekle
+                                                        </button>
+                                                    </figure>
+                                                    <figcaption>
+                                                        <h3>@product.ProductName</h3>
+                                                        <span>@product.AuthorName</span>
+                                                        <div class="item-price">@product.ProductPrice ₺</div>
+                                                    </figcaption>
+                                                </div>
+                                            </div>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <div class="col-md-12">
+                                            <p>Bu kategoride henüz kitap bulunmamaktadır.</p>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <p>Henüz kategori eklenmemiş.</p>
+                }
+
+            </div>
+        </div>
+    </div>
+</section>

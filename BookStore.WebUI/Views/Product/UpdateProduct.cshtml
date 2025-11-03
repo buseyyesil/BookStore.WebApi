@@ -1,0 +1,79 @@
+﻿@model BookStore.WebUI.Dtos.ProductDtos.UpdateProductDto
+@{
+    ViewData["Title"] = "Ürün Güncelle";
+    Layout = "~/Views/Admin/_AdminLayout.cshtml";
+}
+
+<div class="row">
+    <div class="col-12 grid-margin stretch-card">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title">Ürün Güncelle</h4>
+
+                @if (ViewBag.Error != null)
+                {
+                    <div class="alert alert-danger">@ViewBag.Error</div>
+                }
+
+                <form method="post" class="forms-sample">
+                    <input type="hidden" asp-for="ProductId" />
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Ürün Adı</label>
+                                <input type="text" asp-for="ProductName" class="form-control" required />
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Yazar</label>
+                                <input type="text" asp-for="AuthorName" class="form-control" required />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label>Fiyat (₺)</label>
+                                <input type="number" asp-for="ProductPrice" class="form-control" step="0.01" required />
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label>Stok</label>
+                                <input type="number" asp-for="ProductStock" class="form-control" required />
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label>Kategori</label>
+                                <select asp-for="CategoryId" class="form-control" asp-items="@ViewBag.Categories" required>
+                                    <option value="">Kategori Seçin</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Resim URL</label>
+                        <input type="text" asp-for="ImageUrl" class="form-control" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Açıklama</label>
+                        <textarea asp-for="Description" class="form-control" rows="5"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary mr-2">
+                        <i class="mdi mdi-check"></i> Güncelle
+                    </button>
+                    <a href="/Product/ProductList" class="btn btn-light">
+                        <i class="mdi mdi-close"></i> İptal
+                    </a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

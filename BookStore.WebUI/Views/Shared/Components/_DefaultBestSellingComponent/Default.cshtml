@@ -1,0 +1,60 @@
+﻿@model GetByIdProductDto
+@using BookStore.WebUI.Dtos.ProductDtos
+
+<section id="best-selling" class="leaf-pattern-overlay">
+    <div class="corner-pattern-overlay"></div>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+
+                @if (Model != null)
+                {
+                    <div class="row">
+                        <div class="col-md-6">
+                            <figure class="products-thumb">
+                                <img src="@Model.ImageUrl"
+                                     alt="@Model.ProductName"
+                                     class="single-image"
+                                     style="height: 500px; width: 100%; object-fit: cover;">
+                            </figure>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="product-entry">
+                                <h2 class="section-title divider">Günün Kitabı</h2>
+
+                                <div class="products-content">
+                                    <div class="author-name">@Model.AuthorName</div>
+                                    <h3 class="item-title">@Model.ProductName</h3>
+                                    <p>@(Model.Description?.Length > 200 ? Model.Description.Substring(0, 200) + "..." : Model.Description)</p>
+                                    <div class="item-price">@Model.ProductPrice ₺</div>
+                                    <div class="btn-wrap">
+                                        <button class="btn-accent-arrow add-to-cart"
+                                                data-product-name="@Model.ProductName"
+                                                data-product-price="@Model.ProductPrice"
+                                                data-product-stock="@Model.ProductStock"
+                                                data-product-description="@Model.Description"
+                                                data-product-image="@Model.ImageUrl"
+                                                data-product-author="@Model.AuthorName">
+                                            Şimdi Satın Al <i class="icon icon-ns-arrow-right"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <div class="row">
+                        <div class="col-md-12">
+                            <h2 class="section-title divider">Günün Kitabı</h2>
+                            <p>Şu an mevcut kitap bulunmamaktadır.</p>
+                        </div>
+                    </div>
+                }
+
+            </div>
+        </div>
+    </div>
+</section>

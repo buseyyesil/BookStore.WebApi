@@ -1,0 +1,268 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "~/Views/Admin/_AdminLayout.cshtml";
+}
+
+<div class="row">
+    <div class="col-xl-3 col-lg-6 col-sm-6 grid-margin stretch-card">
+        <div class="card">
+            <div class="card-body text-center">
+                <h5 class="mb-2 text-dark font-weight-normal">Toplam Kitap</h5>
+                <h2 class="mb-4 text-dark font-weight-bold">@ViewBag.TotalBooks</h2>
+                <div class="dashboard-progress dashboard-progress-1 d-flex align-items-center justify-content-center item-parent">
+                    <i class="mdi mdi-book-multiple icon-md absolute-center text-dark"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-lg-6 col-sm-6 grid-margin stretch-card">
+        <div class="card">
+            <div class="card-body text-center">
+                <h5 class="mb-2 text-dark font-weight-normal">Kategoriler</h5>
+                <h2 class="mb-4 text-dark font-weight-bold">@ViewBag.TotalCategories</h2>
+                <div class="dashboard-progress dashboard-progress-2 d-flex align-items-center justify-content-center item-parent">
+                    <i class="mdi mdi-format-list-bulleted icon-md absolute-center text-dark"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-lg-6 col-sm-6 grid-margin stretch-card">
+        <div class="card">
+            <div class="card-body text-center">
+                <h5 class="mb-2 text-dark font-weight-normal">Toplam Gelir</h5>
+                <h2 class="mb-4 text-dark font-weight-bold">@ViewBag.TotalRevenue ₺</h2>
+                <div class="dashboard-progress dashboard-progress-3 d-flex align-items-center justify-content-center item-parent">
+                    <i class="mdi mdi-currency-try icon-md absolute-center text-dark"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-lg-6 col-sm-6 grid-margin stretch-card">
+        <div class="card">
+            <div class="card-body text-center">
+                <h5 class="mb-2 text-dark font-weight-normal">Sipariş Sayısı</h5>
+                <h2 class="mb-4 text-dark font-weight-bold">@ViewBag.TotalOrders</h2>
+                <div class="dashboard-progress dashboard-progress-4 d-flex align-items-center justify-content-center item-parent">
+                    <i class="mdi mdi-cart icon-md absolute-center text-dark"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-xl-3 col-lg-6 col-sm-6 grid-margin stretch-card">
+        <div class="card">
+            <div class="card-body text-center">
+                <h5 class="mb-2 text-dark font-weight-normal">Bugünkü Satış</h5>
+                <h2 class="mb-4 text-dark font-weight-bold">@ViewBag.TodaySales</h2>
+                <div class="dashboard-progress dashboard-progress-1 d-flex align-items-center justify-content-center item-parent">
+                    <i class="mdi mdi-calendar-today icon-md absolute-center text-dark"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-lg-6 col-sm-6 grid-margin stretch-card">
+        <div class="card">
+            <div class="card-body text-center">
+                <h5 class="mb-2 text-dark font-weight-normal">Bu Ay Satış</h5>
+                <h2 class="mb-4 text-dark font-weight-bold">@ViewBag.MonthSales</h2>
+                <div class="dashboard-progress dashboard-progress-2 d-flex align-items-center justify-content-center item-parent">
+                    <i class="mdi mdi-calendar-month icon-md absolute-center text-dark"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-lg-6 col-sm-6 grid-margin stretch-card">
+        <div class="card">
+            <div class="card-body text-center">
+                <h5 class="mb-2 text-dark font-weight-normal">Yeni Üyeler</h5>
+                <h2 class="mb-4 text-dark font-weight-bold">@ViewBag.NewMembers</h2>
+                <div class="dashboard-progress dashboard-progress-3 d-flex align-items-center justify-content-center item-parent">
+                    <i class="mdi mdi-account-multiple icon-md absolute-center text-dark"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-lg-6 col-sm-6 grid-margin stretch-card">
+        <div class="card">
+            <div class="card-body text-center">
+                <h5 class="mb-2 text-dark font-weight-normal">Bekleyen Sipariş</h5>
+                <h2 class="mb-4 text-dark font-weight-bold">@ViewBag.PendingOrders</h2>
+                <div class="dashboard-progress dashboard-progress-4 d-flex align-items-center justify-content-center item-parent">
+                    <i class="mdi mdi-clock-alert icon-md absolute-center text-dark"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-xl-3 col-lg-6 col-sm-6 grid-margin stretch-card">
+        <div class="card">
+            <div class="card-body text-center">
+                <h5 class="mb-2 text-dark font-weight-normal">Stokta Az</h5>
+                <h2 class="mb-4 text-dark font-weight-bold">@ViewBag.LowStock</h2>
+                <div class="dashboard-progress dashboard-progress-1 d-flex align-items-center justify-content-center item-parent">
+                    <i class="mdi mdi-alert icon-md absolute-center text-dark"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-lg-6 col-sm-6 grid-margin stretch-card">
+        <div class="card">
+            <div class="card-body text-center">
+                <h5 class="mb-2 text-dark font-weight-normal">En Çok Satan</h5>
+                <h2 class="mb-4 text-dark font-weight-bold">@ViewBag.BestSeller</h2>
+                <div class="dashboard-progress dashboard-progress-2 d-flex align-items-center justify-content-center item-parent">
+                    <i class="mdi mdi-star icon-md absolute-center text-dark"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-lg-6 col-sm-6 grid-margin stretch-card">
+        <div class="card">
+            <div class="card-body text-center">
+                <h5 class="mb-2 text-dark font-weight-normal">Günün Sözü</h5>
+                <h2 class="mb-4 text-dark font-weight-bold">@ViewBag.TotalQuotes</h2>
+                <div class="dashboard-progress dashboard-progress-3 d-flex align-items-center justify-content-center item-parent">
+                    <i class="mdi mdi-comment-quote icon-md absolute-center text-dark"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-lg-6 col-sm-6 grid-margin stretch-card">
+        <div class="card">
+            <div class="card-body text-center">
+                <h5 class="mb-2 text-dark font-weight-normal">Mail</h5>
+                <h2 class="mb-4 text-dark font-weight-bold">@ViewBag.Subscribers</h2>
+                <div class="dashboard-progress dashboard-progress-4 d-flex align-items-center justify-content-center item-parent">
+                    <i class="mdi mdi-email icon-md absolute-center text-dark"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="row">
+    <div class="col-lg-6 grid-margin stretch-card">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title">Aylık Satış Grafiği</h4>
+                <canvas id="monthlySalesChart"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6 grid-margin stretch-card">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title">Kategori Dağılımı</h4>
+                <canvas id="categoryChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-12 grid-margin stretch-card">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title">Popüler Yazarlar</h4>
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Yazar Adı</th>
+                                <th>Kitap Sayısı</th>
+                                <th>Toplam Satış</th>
+                                <th>Durum</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Jack London</td>
+                                <td>3</td>
+                                <td>450</td>
+                                <td><label class="badge badge-success">Aktif</label></td>
+                            </tr>
+                            <tr>
+                                <td>Irvin D. Yalom</td>
+                                <td>5</td>
+                                <td>680</td>
+                                <td><label class="badge badge-success">Aktif</label></td>
+                            </tr>
+                            <tr>
+                                <td>Matt Haig</td>
+                                <td>2</td>
+                                <td>320</td>
+                                <td><label class="badge badge-success">Aktif</label></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        
+        document.addEventListener('DOMContentLoaded', function() {
+          
+            var ctxSales = document.getElementById('monthlySalesChart');
+            if (ctxSales) {
+                var monthlySalesChart = new Chart(ctxSales.getContext('2d'), {
+                    type: 'line',
+                    data: {
+                        labels: ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'],
+                        datasets: [{
+                            label: 'Satışlar',
+                            data: [12, 19, 15, 25, 22, 30, 28, 35, 32, 40, 38, 45],
+                            backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                            borderColor: 'rgba(54, 162, 235, 1)',
+                            borderWidth: 2,
+                            fill: true
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: true,
+                        scales: {
+                            y: {
+                                beginAtZero: true
+                            }
+                        }
+                    }
+                });
+            }
+
+           
+            var ctxCategory = document.getElementById('categoryChart');
+            if (ctxCategory) {
+                var categoryChart = new Chart(ctxCategory.getContext('2d'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Roman', 'Psikoloji', 'Teknoloji', 'Şiir', 'Felsefe'],
+                        datasets: [{
+                            data: [30, 25, 20, 15, 10],
+                            backgroundColor: [
+                                'rgba(255, 99, 132, 0.8)',
+                                'rgba(54, 162, 235, 0.8)',
+                                'rgba(255, 206, 86, 0.8)',
+                                'rgba(75, 192, 192, 0.8)',
+                                'rgba(153, 102, 255, 0.8)'
+                            ],
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: true
+                    }
+                });
+            }
+        });
+    </script>
+}

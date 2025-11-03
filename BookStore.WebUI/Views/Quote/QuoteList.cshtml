@@ -1,0 +1,81 @@
+﻿@model List<BookStore.WebUI.Dtos.QuoteDtos.ResultQuoteDto>
+@{
+    ViewData["Title"] = "Günün Sözü Listesi";
+    Layout = "~/Views/Admin/_AdminLayout.cshtml";
+}
+
+<div class="row">
+    <div class="col-lg-12 grid-margin stretch-card">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title">Günün Sözleri</h4>
+
+                @if (TempData["Success"] != null)
+                {
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        @TempData["Success"]
+                        <button type="button" class="close" data-dismiss="alert">
+                            <span>&times;</span>
+                        </button>
+                    </div>
+                }
+
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        @TempData["Error"]
+                        <button type="button" class="close" data-dismiss="alert">
+                            <span>&times;</span>
+                        </button>
+                    </div>
+                }
+
+                <a href="/Quote/CreateQuote" class="btn btn-primary mb-3">
+                    <i class="mdi mdi-plus"></i> Yeni Söz Ekle
+                </a>
+
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Söz</th>
+                                <th>Yazar</th>
+                                <th>İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model != null && Model.Any())
+                            {
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td>@item.QuoteId</td>
+                                        <td>@item.QuoteText</td>
+                                        <td>@item.AuthorName</td>
+                                        <td>
+                                            <a href="/Quote/UpdateQuote/@item.QuoteId" class="btn btn-success btn-sm">
+                                                <i class="mdi mdi-pencil"></i> Güncelle
+                                            </a>
+                                            <a href="/Quote/DeleteQuote/@item.QuoteId"
+                                               class="btn btn-danger btn-sm"
+                                               onclick="return confirm('Bu sözü silmek istediğinize emin misiniz?');">
+                                                <i class="mdi mdi-delete"></i> Sil
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="4" class="text-center">Söz bulunamadı</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

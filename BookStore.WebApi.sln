@@ -1,0 +1,60 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.12.35527.113
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BookStore.WebApi", "BookStore.WebApi\BookStore.WebApi.csproj", "{C151229C-B502-4B2C-9155-A5DFFCE30E14}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BookStore.EntityLayer", "BookStore.EntitiyLayer\BookStore.EntityLayer.csproj", "{6CACB760-20B7-4466-8E10-DC898463B196}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BookStore.DataAccessLayer", "BookStore.DataAccessLayer\BookStore.DataAccessLayer.csproj", "{E1C43ED4-914D-4C1D-AF84-E8A29AF6DBCB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BookStore.BusinessLayer", "BookStore.BusinessLayer\BookStore.BusinessLayer.csproj", "{2CCEFD70-FF2C-4DCE-9CC4-EF54A5C5465C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BookStore.WebUI", "BookStore.WebUI\BookStore.WebUI.csproj", "{8D8EAD0D-E40D-4A4A-A7E9-8C68CE59EF68}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "screenshots", "screenshots", "{58D226E1-5B19-4009-AE0C-74A8559F04A6}"
+	ProjectSection(SolutionItems) = preProject
+		..\..\..\OneDrive\Masaüstü\book.png = ..\..\..\OneDrive\Masaüstü\book.png
+		..\..\..\OneDrive\Masaüstü\book2.png = ..\..\..\OneDrive\Masaüstü\book2.png
+		..\..\..\OneDrive\Masaüstü\book3.png = ..\..\..\OneDrive\Masaüstü\book3.png
+		..\..\..\OneDrive\Masaüstü\book4.png = ..\..\..\OneDrive\Masaüstü\book4.png
+		..\..\..\OneDrive\Masaüstü\book5.png = ..\..\..\OneDrive\Masaüstü\book5.png
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{AD099528-1A7C-4D11-8834-B56535C16B7A}"
+	ProjectSection(SolutionItems) = preProject
+		README.md = README.md
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C151229C-B502-4B2C-9155-A5DFFCE30E14}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C151229C-B502-4B2C-9155-A5DFFCE30E14}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C151229C-B502-4B2C-9155-A5DFFCE30E14}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C151229C-B502-4B2C-9155-A5DFFCE30E14}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6CACB760-20B7-4466-8E10-DC898463B196}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6CACB760-20B7-4466-8E10-DC898463B196}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6CACB760-20B7-4466-8E10-DC898463B196}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6CACB760-20B7-4466-8E10-DC898463B196}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E1C43ED4-914D-4C1D-AF84-E8A29AF6DBCB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E1C43ED4-914D-4C1D-AF84-E8A29AF6DBCB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E1C43ED4-914D-4C1D-AF84-E8A29AF6DBCB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E1C43ED4-914D-4C1D-AF84-E8A29AF6DBCB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2CCEFD70-FF2C-4DCE-9CC4-EF54A5C5465C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2CCEFD70-FF2C-4DCE-9CC4-EF54A5C5465C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2CCEFD70-FF2C-4DCE-9CC4-EF54A5C5465C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2CCEFD70-FF2C-4DCE-9CC4-EF54A5C5465C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8D8EAD0D-E40D-4A4A-A7E9-8C68CE59EF68}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8D8EAD0D-E40D-4A4A-A7E9-8C68CE59EF68}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8D8EAD0D-E40D-4A4A-A7E9-8C68CE59EF68}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8D8EAD0D-E40D-4A4A-A7E9-8C68CE59EF68}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

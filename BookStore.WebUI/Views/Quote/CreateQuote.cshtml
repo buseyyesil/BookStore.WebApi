@@ -1,0 +1,39 @@
+﻿@model BookStore.WebUI.Dtos.QuoteDtos.CreateQuoteDto
+@{
+    ViewData["Title"] = "Söz Ekle";
+    Layout = "~/Views/Admin/_AdminLayout.cshtml";
+}
+
+<div class="row">
+    <div class="col-12 grid-margin stretch-card">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title">Yeni Söz Ekle</h4>
+
+                @if (ViewBag.Error != null)
+                {
+                    <div class="alert alert-danger">@ViewBag.Error</div>
+                }
+
+                <form method="post" class="forms-sample">
+                    <div class="form-group">
+                        <label>Söz</label>
+                        <textarea asp-for="QuoteText" class="form-control" rows="4" placeholder="Sözü girin" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Yazar</label>
+                        <input type="text" asp-for="AuthorName" class="form-control" placeholder="Yazar adını girin" required />
+                    </div>
+
+                    <button type="submit" class="btn btn-primary mr-2">
+                        <i class="mdi mdi-check"></i> Kaydet
+                    </button>
+                    <a href="/Quote/QuoteList" class="btn btn-light">
+                        <i class="mdi mdi-close"></i> İptal
+                    </a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
