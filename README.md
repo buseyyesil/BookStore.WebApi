@@ -25,14 +25,6 @@ API Özellikleri
  **Ýçerik Yönetimi**: Kitaplar, kategoriler ve günün sözü için tam CRUD iþlemleri.? **Mail Servisi**: System.Net.Mail ve SMTP konfigürasyonu ile entegre e-posta gönderimi.
  **Günün Sözü Sistemi**: Her gün otomatik olarak farklý edebi sözler gösterir.
 
-Kullanýlan Teknolojiler & Paketler
-Backend: ASP.NET Core 8.0 MVC, Web API, Repository Pattern, IoC Container, Dependency InjectionVeritabaný**: SQL Server, Entity Framework Core (Code-First Migration), LINQ **API**: Swagger, RESTful API, DTO (Data Transfer Object)
-Frontend: HTML5, CSS3, Bootstrap 5, JavaScript, AJAX
-UI Kütüphaneleri: SweetAlert2 (Kullanýcý bildirimleri), Chart.js (Veri görselleþtirme)
-Email: System.Net.Mail, SMTP Konfigürasyonu
-Localization: Globalization & Localization (Çok dilli destek)
-Mimari: ViewComponents, Razor Views, Partial Views
----
 
 
 
